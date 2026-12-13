@@ -290,10 +290,55 @@ html[lang="en"] .rsvp-prompt {
   text-align: center;
 }
 
-.bank-transfer-note {
-  margin: 0.3rem 0 0;
+.gift-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.gift-option {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.7rem 0.55rem 0.45rem;
+  border-top: 1px solid var(--line);
   color: var(--deep);
-  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.gift-option strong {
+  color: var(--olive);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.gift-option span {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.gift-option details {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.gift-option summary {
+  cursor: pointer;
+}
+
+.gift-option code {
+  display: block;
+  margin-top: 0.4rem;
+  color: var(--deep);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+.gift-option:hover strong {
+  color: var(--deep);
 }
 
 .section.teaser-section {
@@ -1398,6 +1443,23 @@ main {
   .gallery-page-item-wide {
     grid-column: auto;
     aspect-ratio: 3 / 2;
+  }
+
+  .gift-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+  }
+
+  .gift-option {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.6rem 0.25rem 0.4rem;
+    text-align: left;
+  }
+
+  .gift-option span {
+    text-align: right;
   }
 
   .gallery-lightbox {
