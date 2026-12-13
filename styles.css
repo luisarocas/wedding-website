@@ -337,6 +337,24 @@ html[lang="en"] .rsvp-prompt {
   overflow-wrap: anywhere;
 }
 
+.copy-iban-button {
+  margin-top: 0.5rem;
+  padding: 0.42rem 0.65rem;
+  border: 1px solid var(--olive);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--olive);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.copy-iban-button:hover {
+  background: var(--olive);
+  color: var(--paper);
+}
+
 .gift-option:hover strong {
   color: var(--deep);
 }

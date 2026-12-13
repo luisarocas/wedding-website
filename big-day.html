@@ -135,6 +135,7 @@
               <details>
                 <summary>Mostrar IBAN</summary>
                 <code>ES63 0073 0100 5205 2345 7013</code>
+                <button class="copy-iban-button" id="copyIbanButton" type="button" data-iban="ES6300730100520523457013" aria-live="polite">Copiar IBAN</button>
               </details>
             </div>
             <a class="gift-option" href="https://www.paypal.com/pool/9vcG3TwBQn?sr=wccr" target="_blank" rel="noopener noreferrer">
@@ -339,6 +340,34 @@
       }
       bigDayNodes.toggle.addEventListener("click", () => {
         renderBigDay(language === "en" ? "es" : "en");
+      });
+
+      const copyIbanButton = document.querySelector("#copyIbanButton");
+
+      copyIbanButton.addEventListener("click", async () => {
+        const iban = copyIbanButton.dataset.iban;
+
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(iban);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = iban;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            textarea.remove();
+          }
+
+          copyIbanButton.textContent = "Copiado";
+          window.setTimeout(() => {
+            copyIbanButton.textContent = "Copiar IBAN";
+          }, 1800);
+        } catch (error) {
+          copyIbanButton.textContent = "Selecciona el IBAN";
+        }
       });
 
       renderBigDay(language);
